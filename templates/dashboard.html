@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <h1 class="text-3xl font-bold text-white mb-8">Dashboard</h1>
+    
+    <div class="bg-dark-900 rounded-xl p-6 border border-dark-800 mb-6">
+        <h2 class="text-xl font-semibold text-white mb-4">Profile</h2>
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center text-2xl font-bold text-dark-950">
+                {{ current_user.email[0]|upper }}
+            </div>
+            <div>
+                <p class="text-white font-medium">{{ current_user.email }}</p>
+                <p class="text-dark-400 text-sm">Member</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-dark-900 rounded-xl p-6 border border-dark-800 mb-6">
+        <h2 class="text-xl font-semibold text-white mb-4">Activity</h2>
+        <div class="grid grid-cols-2 gap-4">
+            <div class="bg-dark-800 rounded-lg p-4">
+                <p class="text-3xl font-bold text-teal-400">{{ comments_count }}</p>
+                <p class="text-dark-400 text-sm">Comments</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-dark-900 rounded-xl p-6 border border-dark-800">
+        <h2 class="text-xl font-semibold text-white mb-4">Danger Zone</h2>
+        <p class="text-dark-400 mb-6">Once you delete your account, there is no going back. All your comments will be permanently removed.</p>
+        
+        <button 
+            onclick="document.getElementById('delete-modal').showModal()" 
+            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+        >
+            Delete Account
+        </button>
+    </div>
+</div>
+
+{% if error %}
+<div class="fixed top-20 right-4 bg-red-600 text-white px-4 py-3 rounded-lg shadow-lg" id="error-toast">
+    {{ error }}
+</div>
+<script>
+    setTimeout(() => document.getElementById('error-toast').remove(), 5000);
+</script>
+{% endif %}
+
+<dialog id="delete-modal" class="bg-dark-900 rounded-xl p-6 border border-dark-800 max-w-md w-full backdrop:bg-black/50">
+    <h3 class="text-xl font-bold text-white mb-4">Confirm Account Deletion</h3>
+    <p class="text-dark-400 mb-4">To delete your account, please enter your email and password to confirm.</p>
+    
+    <form method="POST" action="/users/dashboard/delete">
+        <div class="mb-4">
+            <label class="block text-dark-300 text-sm mb-2">Your Email</label>
+            <input 
+                type="email" 
+                name="confirm_email" 
+                required
+                class="w-full bg-dark-800 border border-dark-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                placeholder="Enter your email"
+            >
+        </div>
+        
+        <div class="mb-6">
+            <label class="block text-dark-300 text-sm mb-2">Password</label>
+            <input 
+                type="password" 
+                name="password" 
+                required
+                class="w-full bg-dark-800 border border-dark-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-red-500"
+                placeholder="Enter your password"
+            >
+        </div>
+        
+        <div class="flex gap-4">
+            <button 
+                type="button" 
+                onclick="document.getElementById('delete-modal').close()"
+                class="flex-1 bg-dark-700 hover:bg-dark-600 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+            >
+                Cancel
+            </button>
+            <button 
+                type="submit" 
+                class="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+            >
+                Delete Account
+            </button>
+        </div>
+    </form>
+</dialog>
+{% endblock %}
